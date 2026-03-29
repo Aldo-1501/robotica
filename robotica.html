@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robótica Móvil - Infografía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-orange: #ff6b35;
+            --dark-bg: #0a0a0f;
+            --grid-color: rgba(0, 243, 255, 0.1);
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        /* Grid Background Animation */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-purple);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-cyan);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(6px, 9999px, 14px, 0); }
+            40% { clip: rect(89px, 9999px, 43px, 0); }
+            60% { clip: rect(12px, 9999px, 76px, 0); }
+            80% { clip: rect(67px, 9999px, 23px, 0); }
+            100% { clip: rect(54px, 9999px, 98px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(34px, 9999px, 12px, 0); }
+            40% { clip: rect(78px, 9999px, 45px, 0); }
+            60% { clip: rect(23px, 9999px, 67px, 0); }
+            80% { clip: rect(91px, 9999px, 34px, 0); }
+            100% { clip: rect(12px, 9999px, 56px, 0); }
+        }
+        
+        /* Card Hover Effects */
+        .cyber-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        /* Timeline */
+        .timeline-line {
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+        }
+        
+        .timeline-node {
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        /* Robot Animation */
+        .robot-wheel {
+            animation: rotate 2s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Progress Bars */
+        .progress-fill {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        /* Scanning Effect */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            animation: scan 3s linear infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        
+        /* Typewriter Effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--neon-cyan);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-cyan); }
+        }
+        
+        /* Hexagon Pattern */
+        .hex-bg {
+            background-color: #0a0a0f;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='hexagons' fill='%2300f3ff' fill-opacity='0.05' fill-rule='nonzero'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-cyan);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-purple);
+        }
+        
+        /* Math Formula Styling */
+        .formula-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 3px solid var(--neon-orange);
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Interactive Tabs */
+        .tab-active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        /* Pulse Animation for Important Points */
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="hex-bg">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 cyber-grid opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0f]"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="mb-8 floating">
+                <svg class="w-32 h-32 mx-auto text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1" fill="none" />
+                    <path d="M12 2L12 4M12 16L12 20" stroke="currentColor" stroke-width="2" />
+                    <circle cx="6" cy="14" r="1.5" fill="currentColor" class="robot-wheel" />
+                    <circle cx="18" cy="14" r="1.5" fill="currentColor" class="robot-wheel" style="animation-delay: 0.5s" />
+                </svg>
+            </div>
+            
+            <h1 class="orbitron text-6xl md:text-8xl font-black mb-4 tracking-wider glitch" data-text="ROBÓTICA MÓVIL">
+                ROBÓTICA MÓVIL
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-cyan-300 mb-8 typewriter inline-block">
+                De la Antigüedad a la Autonomía Inteligente
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-12">
+                <div class="cyber-card px-6 py-3 rounded-full">
+                    <span class="text-cyan-400 font-bold">Cinemática</span>
+                </div>
+                <div class="cyber-card px-6 py-3 rounded-full">
+                    <span class="text-purple-400 font-bold">Autonomía</span>
+                </div>
+                <div class="cyber-card px-6 py-3 rounded-full">
+                    <span class="text-orange-400 font-bold">Control</span>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origins Section -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                ORÍGENES Y EVOLUCIÓN
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="cyber-card p-6 rounded-lg border-l-4 border-cyan-400">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-2">1920 - Karel Čapek</h3>
+                        <p class="text-gray-300">Acuña el término "robot" en R.U.R. (Rossum's Universal Robots). Proviene del eslavo "robota" (trabajo forzado).</p>
+                    </div>
+                    
+                    <div class="cyber-card p-6 rounded-lg border-l-4 border-purple-500">
+                        <h3 class="text-2xl font-bold text-purple-400 mb-2">1898 - Nikola Tesla</h3>
+                        <p class="text-gray-300">Primer barco teledirigido por radio. Inicio de la robótica móvil autónoma.</p>
+                    </div>
+                    
+                    <div class="cyber-card p-6 rounded-lg border-l-4 border-orange-500">
+                        <h3 class="text-2xl font-bold text-orange-400 mb-2">Antigüedad - Mitología</h3>
+                        <p class="text-gray-300">Talos (bronce), autómatas de Hefesto, Spartanoi. La idea de mecanismos inteligentes milenaria.</p>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="cyber-card p-8 rounded-2xl relative overflow-hidden">
+                        <div class="scan-line"></div>
+                        <h3 class="orbitron text-2xl mb-6 text-center">Línea Temporal Tecnológica</h3>
+                        
+                        <div class="space-y-8 relative">
+                            <div class="timeline-line absolute left-4 top-0 bottom-0 w-1"></div>
+                            
+                            <div class="flex items-center gap-4 relative">
+                                <div class="timeline-node w-8 h-8 rounded-full bg-cyan-400 flex items-center justify-center text-black font-bold z-10">1</div>
+                                <div>
+                                    <div class="text-cyan-400 font-bold">4000 a.C.</div>
+                                    <div class="text-sm">Invención de la rueda en Mesopotamia</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4 relative">
+                                <div class="timeline-node w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-black font-bold z-10">2</div>
+                                <div>
+                                    <div class="text-purple-400 font-bold">Siglo IV a.C.</div>
+                                    <div class="text-sm">Archytas - Primer dispositivo volador</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4 relative">
+                                <div class="timeline-node w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-black font-bold z-10">3</div>
+                                <div>
+                                    <div class="text-orange-400 font-bold">1948-49</div>
+                                    <div class="text-sm">W. Grey Walter - Tortugas Elmer y Elsie</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4 relative">
+                                <div class="timeline-node w-8 h-8 rounded-full bg-green-400 flex items-center justify-center text-black font-bold z-10">4</div>
+                                <div>
+                                    <div class="text-green-400 font-bold">1966-72</div>
+                                    <div class="text-sm">Shakey - Primer robot móvil de propósito general</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4 relative">
+                                <div class="timeline-node w-8 h-8 rounded-full bg-pink-500 flex items-center justify-center text-black font-bold z-10">5</div>
+                                <div>
+                                    <div class="text-pink-400 font-bold">2005</div>
+                                    <div class="text-sm">Stanley gana DARPA Grand Challenge</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Mobile Systems -->
+    <section class="py-20 bg-black/30">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                SISTEMAS MÓVILES AUTÓNOMOS
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Terrestrial -->
+                <div class="cyber-card rounded-2xl p-8 text-center group cursor-pointer" onclick="toggleDetails('terrestrial')">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-cyan-400/20 to-cyan-400/5 flex items-center justify-center border border-cyan-400/50 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0121 18.382V7.618a1 1 0 01-.553-.894L15 7m0 13V7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-2">Terrestres</h3>
+                    <p class="text-gray-400 mb-4">Vehículos con ruedas, orugas, patas humanoides o animales</p>
+                    <div id="terrestrial" class="hidden mt-4 text-left text-sm text-gray-300 space-y-2 border-t border-cyan-400/30 pt-4">
+                        <p>• UGV (Unmanned Ground Vehicles)</p>
+                        <p>• Robots humanoides</p>
+                        <p>• Plataformas con ruedas Mecanum</p>
+                        <p>• Robots serpiente</p>
+                    </div>
+                </div>
+                
+                <!-- Aerial -->
+                <div class="cyber-card rounded-2xl p-8 text-center group cursor-pointer" onclick="toggleDetails('aerial')">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center border border-purple-500/50 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple-400 mb-2">Aéreos</h3>
+                    <p class="text-gray-400 mb-4">Drones, aviones, helicópteros, sistemas biomiméticos</p>
+                    <div id="aerial" class="hidden mt-4 text-left text-sm text-gray-300 space-y-2 border-t border-purple-500/30 pt-4">
+                        <p>• UAV (Unmanned Aerial Vehicles)</p>
+                        <p>• Satélites orbitales</p>
+                        <p>• Vehículos biomiméticos</p>
+                        <p>• Sistemas de entrega autónoma</p>
+                    </div>
+                </div>
+                
+                <!-- Aquatic -->
+                <div class="cyber-card rounded-2xl p-8 text-center group cursor-pointer" onclick="toggleDetails('aquatic')">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-orange-500/20 to-orange-500/5 flex items-center justify-center border border-orange-500/50 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-orange-400 mb-2">Acuáticos</h3>
+                    <p class="text-gray-400 mb-4">Barcos, submarinos, AUVs (Autonomous Underwater Vehicles)</p>
+                    <div id="aquatic" class="hidden mt-4 text-left text-sm text-gray-300 space-y-2 border-t border-orange-500/30 pt-4">
+                        <p>• AUV (Autonomous Underwater Vehicles)</p>
+                        <p>• ROV (Remotely Operated Vehicles)</p>
+                        <p>• Vehículos de exploración submarina</p>
+                        <p>• Sistemas de inspección de tuberías</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Levels of Autonomy -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-4 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                NIVELES DE AUTONOMÍA
+            </h2>
+            <p class="text-center text-gray-400 mb-16">Del control manual a la misión completamente autónoma</p>
+            
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Level 1 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-gray-700 flex items-center justify-center text-2xl font-bold border-2 border-gray-500">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-400">Velocidades de Rueda</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-gray-500">NO AUTÓNOMO</span>
+                </div>
+                
+                <!-- Level 2 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-gray-600 flex items-center justify-center text-2xl font-bold border-2 border-cyan-500/50">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-cyan-400/70">Velocidades Longitudinales/Angulares</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-cyan-500/70">NO AUTÓNOMO</span>
+                </div>
+                
+                <!-- Level 3 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-cyan-900/50 flex items-center justify-center text-2xl font-bold border-2 border-cyan-400">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-cyan-400">Trayectoria Deseada (Pose)</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-cyan-400">SEMI-AUTÓNOMO</span>
+                </div>
+                
+                <!-- Level 4 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-purple-900/50 flex items-center justify-center text-2xl font-bold border-2 border-purple-400">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-purple-400">Entorno Conocido con Obstáculos</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-purple-400">AUTÓNOMO</span>
+                </div>
+                
+                <!-- Level 5 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-orange-900/50 flex items-center justify-center text-2xl font-bold border-2 border-orange-400">5</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-orange-400">Entorno Desconocido (SLAM)</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-orange-400">ALTA AUTONOMÍA</span>
+                </div>
+                
+                <!-- Level 6 -->
+                <div class="cyber-card rounded-lg p-6 flex items-center gap-6 hover:scale-105 transition-transform border-2 border-cyan-400 shadow-[0_0_30px_rgba(0,243,255,0.3)]">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center text-2xl font-bold text-black animate-pulse">6</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white">Misión Deseada - Cooperación Multi-Robot</h3>
+                        <div class="mt-2 bg-gray-800 rounded-full h-2 w-full">
+                            <div class="progress-fill h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <span class="text-sm text-white font-bold">PLENA AUTONOMÍA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kinematics Section -->
+    <section class="py-20 bg-black/50">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                CINEMÁTICA DE ROBOTS MÓVILES
+            </h2>
+            
+            <!-- Interactive Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="showKinematic('differential')" class="kinematic-tab tab-active px-6 py-3 rounded-full font-bold transition-all" id="tab-differential">
+                    Diferencial
+                </button>
+                <button onclick="showKinematic('bicycle')" class="kinematic-tab px-6 py-3 rounded-full font-bold border border-cyan-400/50 text-cyan-400 transition-all" id="tab-bicycle">
+                    Bicicleta
+                </button>
+                <button onclick="showKinematic('ackermann')" class="kinematic-tab px-6 py-3 rounded-full font-bold border border-cyan-400/50 text-cyan-400 transition-all" id="tab-ackermann">
+                    Ackermann
+                </button>
+                <button onclick="showKinematic('omnidirectional')" class="kinematic-tab px-6 py-3 rounded-full font-bold border border-cyan-400/50 text-cyan-400 transition-all" id="tab-omnidirectional">
+                    Omnidireccional
+                </button>
+            </div>
+            
+            <!-- Content Panels -->
+            <div class="max-w-5xl mx-auto">
+                <!-- Differential Drive -->
+                <div id="kinematic-differential" class="kinematic-content">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="cyber-card rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-cyan-400 mb-6">Transmisión Diferencial</h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p><span class="text-cyan-400">•</span> Dos ruedas principales en eje común</p>
+                                <p><span class="text-cyan-400">•</span> Control independiente por motor</p>
+                                <p><span class="text-cyan-400">•</span> Ruedas locas para estabilidad</p>
+                                <p><span class="text-cyan-400">•</span> ICR: Centro Instantáneo de Rotación</p>
+                            </div>
+                            
+                            <div class="mt-6 formula-box p-4 rounded">
+                                <div class="text-cyan-400 text-sm mb-2">Velocidad Angular:</div>
+                                <div class="text-lg">ω(t) = (vᵣ - vₗ) / L</div>
+                                <div class="text-cyan-400 text-sm mt-4 mb-2">Radio de Curvatura:</div>
+                                <div class="text-lg">R(t) = (L/2) · (vᵣ + vₗ) / (vᵣ - vₗ)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="cyber-card rounded-2xl p-8 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 cyber-grid opacity-20"></div>
+                            <svg viewBox="0 0 200 200" class="w-full h-full max-w-md">
+                                <!-- Robot Body -->
+                                <rect x="70" y="60" width="60" height="80" fill="none" stroke="#00f3ff" stroke-width="2" rx="5" />
+                                <!-- Left Wheel -->
+                                <rect x="50" y="70" width="20" height="40" fill="#00f3ff" opacity="0.3" stroke="#00f3ff" stroke-width="2" rx="2">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 60 90" to="360 60 90" dur="2s" repeatCount="indefinite"/>
+                                </rect>
+                                <!-- Right Wheel -->
+                                <rect x="130" y="70" width="20" height="40" fill="#00f3ff" opacity="0.3" stroke="#00f3ff" stroke-width="2" rx="2">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 140 90" to="-360 140 90" dur="2s" repeatCount="indefinite"/>
+                                </rect>
+                                <!-- Caster Wheel -->
+                                <circle cx="100" cy="160" r="8" fill="none" stroke="#bc13fe" stroke-width="2" />
+                                <!-- ICR Point -->
+                                <circle cx="100" cy="20" r="4" fill="#ff6b35" />
+                                <text x="110" y="25" fill="#ff6b35" font-size="12">ICR</text>
+                                <!-- Arc -->
+                                <path d="M 60 90 Q 100 20 140 90" fill="none" stroke="#ff6b35" stroke-width="1" stroke-dasharray="5,5" opacity="0.5"/>
+                                <!-- Labels -->
+                                <text x="30" y="95" fill="#00f3ff" font-size="12">vₗ</text>
+                                <text x="155" y="95" fill="#00f3ff" font-size="12">vᵣ</text>
+                                <text x="105" y="100" fill="#fff" font-size="10">L</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bicycle Model -->
+                <div id="kinematic-bicycle" class="kinematic-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="cyber-card rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-6">Modelo Bicicleta</h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p><span class="text-purple-400">•</span> Una rueda directriz (frontal)</p>
+                                <p><span class="text-purple-400">•</span> Ángulo de dirección α</p>
+                                <p><span class="text-purple-400">•</span> Tracción delantera o trasera</p>
+                                <p><span class="text-purple-400">•</span> Base d entre ruedas</p>
+                            </div>
+                            
+                            <div class="mt-6 formula-box p-4 rounded border-l-4 border-purple-500">
+                                <div class="text-purple-400 text-sm mb-2">Cinemática Externa:</div>
+                                <div class="text-sm space-y-1">
+                                    <div>ẋ = vₛ cos(α) cos(φ)</div>
+                                    <div>ẏ = vₛ cos(α) sin(φ)</div>
+                                    <div>φ̇ = (vₛ/d) sin(α)</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cyber-card rounded-2xl p-8 flex items-center justify-center">
+                            <svg viewBox="0 0 200 200" class="w-full h-full max-w-md">
+                                <!-- Rear Wheel -->
+                                <rect x="85" y="140" width="30" height="10" fill="none" stroke="#bc13fe" stroke-width="2" rx="2" />
+                                <!-- Front Wheel -->
+                                <rect x="85" y="40" width="30" height="10" fill="none" stroke="#bc13fe" stroke-width="2" rx="2" 
+                                      transform="rotate(-20 100 45)" />
+                                <!-- Frame -->
+                                <line x1="100" y1="145" x2="100" y2="45" stroke="#bc13fe" stroke-width="2" />
+                                <line x1="100" y1="145" x2="100" y2="45" stroke="#bc13fe" stroke-width="2" 
+                                      transform="rotate(-20 100 45)" />
+                                <!-- Angle Arc -->
+                                <path d="M 100 45 L 120 45" stroke="#ff6b35" stroke-width="1" />
+                                <path d="M 100 45 Q 110 35 120 40" fill="none" stroke="#ff6b35" stroke-width="1" />
+                                <text x="125" y="40" fill="#ff6b35" font-size="12">α</text>
+                                <!-- ICR -->
+                                <circle cx="140" cy="145" r="4" fill="#00f3ff" />
+                                <text x="145" y="155" fill="#00f3ff" font-size="12">ICR</text>
+                                <line x1="100" y1="145" x2="140" y2="145" stroke="#00f3ff" stroke-width="1" stroke-dasharray="3,3" />
+                                <line x1="115" y1="45" x2="140" y2="145" stroke="#00f3ff" stroke-width="1" stroke-dasharray="3,3" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ackermann -->
+                <div id="kinematic-ackermann" class="kinematic-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="cyber-card rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-orange-400 mb-6">Dirección Ackermann</h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p><span class="text-orange-400">•</span> Rueda interior gira más que exterior</p>
+                                <p><span class="text-orange-400">•</span> ICR en línea del eje trasero</p>
+                                <p><span class="text-orange-400">•</span> Minimiza desgaste de neumáticos</p>
+                                <p><span class="text-orange-400">•</span> Ideal para vehículos grandes</p>
+                            </div>
+                            
+                            <div class="mt-6 formula-box p-4 rounded border-l-4 border-orange-500">
+                                <div class="text-orange-400 text-sm mb-2">Ángulos de Dirección:</div>
+                                <div class="text-sm space-y-1">
+                                    <div>tan(π/2 - αₗ) = (R + l/2)/d</div>
+                                    <div>tan(π/2 - αᵣ) = (R - l/2)/d</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cyber-card rounded-2xl p-8 flex items-center justify-center">
+                            <svg viewBox="0 0 300 200" class="w-full h-full max-w-md">
+                                <!-- Rear Axle -->
+                                <line x1="50" y1="150" x2="250" y2="150" stroke="#ff6b35" stroke-width="3" />
+                                <!-- Front Axle -->
+                                <line x1="50" y1="50" x2="250" y2="50" stroke="#ff6b35" stroke-width="3" />
+                                <!-- Left Front Wheel -->
+                                <rect x="40" y="40" width="20" height="20" fill="none" stroke="#00f3ff" stroke-width="2" 
+                                      transform="rotate(-30 50 50)" />
+                                <!-- Right Front Wheel -->
+                                <rect x="240" y="40" width="20" height="20" fill="none" stroke="#00f3ff" stroke-width="2" 
+                                      transform="rotate(-15 250 50)" />
+                                <!-- Left Rear Wheel -->
+                                <rect x="40" y="140" width="20" height="20" fill="none" stroke="#00f3ff" stroke-width="2" />
+                                <!-- Right Rear Wheel -->
+                                <rect x="240" y="140" width="20" height="20" fill="none" stroke="#00f3ff" stroke-width="2" />
+                                <!-- ICR -->
+                                <circle cx="150" cy="150" r="5" fill="#bc13fe" />
+                                <text x="155" y="170" fill="#bc13fe" font-size="12">ICR</text>
+                                <!-- Lines to ICR -->
+                                <line x1="50" y1="50" x2="150" y2="150" stroke="#bc13fe" stroke-width="1" stroke-dasharray="3,3" />
+                                <line x1="250" y1="50" x2="150" y2="150" stroke="#bc13fe" stroke-width="1" stroke-dasharray="3,3" />
+                                <!-- Distance markers -->
+                                <text x="100" y="165" fill="#fff" font-size="10">l/2</text>
+                                <text x="200" y="165" fill="#fff" font-size="10">l/2</text>
+                                <text x="255" y="100" fill="#fff" font-size="10">d</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Omnidirectional -->
+                <div id="kinematic-omnidirectional" class="kinematic-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="cyber-card rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-green-400 mb-6">Omnidireccional</h3>
+                            <div class="space-y-4 text-gray-300">
+                                <p><span class="text-green-400">•</span> Ruedas Mecanum o Omni</p>
+                                <p><span class="text-green-400">•</span> Movimiento en cualquier dirección</p>
+                                <p><span class="text-green-400">•</span> Rodillos pasivos a 45° o 90°</p>
+                                <p><span class="text-green-400">•</span> Holonómico (sin restricciones)</p>
+                            </div>
+                            
+                            <div class="mt-6 formula-box p-4 rounded border-l-4 border-green-500">
+                                <div class="text-green-400 text-sm mb-2">Cinemática Inversa (4 ruedas):</div>
+                                <div class="text-xs">[v₁, v₂, v₃, v₄]ᵀ = J · [ẋₘ, ẏₘ, φ̇]ᵀ</div>
+                                <div class="text-green-400 text-sm mt-3 mb-2">Matriz Jacobiana:</div>
+                                <div class="text-xs">J = [[1, -1, -(l+d)], [1, 1, (l+d)], ...]</div>
+                            </div>
+                        </div>
+                        
+                        <div class="cyber-card rounded-2xl p-8 flex items-center justify-center">
+                            <svg viewBox="0 0 200 200" class="w-full h-full max-w-md">
+                                <!-- Robot Body -->
+                                <rect x="60" y="60" width="80" height="80" fill="none" stroke="#00ff88" stroke-width="2" rx="5" />
+                                <!-- Wheel 1 (Front Left) -->
+                                <rect x="45" y="65" width="15" height="25" fill="none" stroke="#00ff88" stroke-width="2" 
+                                      transform="rotate(45 52 77)" />
+                                <line x1="45" y1="77" x2="60" y2="77" stroke="#00ff88" stroke-width="1" opacity="0.5"/>
+                                
+                                <!-- Wheel 2 (Front Right) -->
+                                <rect x="140" y="65" width="15" height="25" fill="none" stroke="#00ff88" stroke-width="2" 
+                                      transform="rotate(-45 147 77)" />
+                                
+                                <!-- Wheel 3 (Rear Left) -->
+                                <rect x="45" y="110" width="15" height="25" fill="none" stroke="#00ff88" stroke-width="2" 
+                                      transform="rotate(-45 52 122)" />
+                                
+                                <!-- Wheel 4 (Rear Right) -->
+                                <rect x="140" y="110" width="15" height="25" fill="none" stroke="#00ff88" stroke-width="2" 
+                                      transform="rotate(45 147 122)" />
+                                
+                                <!-- Movement arrows -->
+                                <path d="M 100 30 L 100 10 M 95 15 L 100 10 L 105 15" stroke="#00f3ff" stroke-width="2" fill="none" />
+                                <path d="M 170 100 L 190 100 M 185 95 L 190 100 L 185 105" stroke="#00f3ff" stroke-width="2" fill="none" />
+                                <path d="M 30 100 L 10 100 M 15 95 L 10 100 L 15 105" stroke="#00f3ff" stroke-width="2" fill="none" />
+                                
+                                <text x="95" y="25" fill="#00f3ff" font-size="10">Y</text>
+                                <text x="175" y="95" fill="#00f3ff" font-size="10">X</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Constraints Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                RESTRICCIONES DE MOVIMIENTO
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Holonomic -->
+                <div class="cyber-card rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-3xl group-hover:bg-cyan-400/20 transition-all"></div>
+                    <h3 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center gap-3">
+                        <span class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></span>
+                        Holonómicas
+                    </h3>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Reducen la dimensionalidad del espacio de configuración</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Expresables como f(q) = 0</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Permiten movimiento en cualquier dirección del espacio reducido</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-cyan-400/10 rounded-lg border border-cyan-400/30">
+                        <p class="text-sm text-cyan-200">Ejemplo: Brazo robótico con juntas limitadas</p>
+                    </div>
+                </div>
+                
+                <!-- Non-Holonomic -->
+                <div class="cyber-card rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-all"></div>
+                    <h3 class="text-3xl font-bold text-purple-400 mb-6 flex items-center gap-3">
+                        <span class="w-3 h-3 bg-purple-500 rounded-full animate-pulse"></span>
+                        No Holonómicas
+                    </h3>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            <span>Limitan velocidades, no posiciones</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            <span>No integrables a forma f(q) = 0</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            <span>El estado depende de la trayectoria recorrida</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-purple-500/10 rounded-lg border border-purple-500/30">
+                        <p class="text-sm text-purple-200">Ejemplo: Automóvil (no puede moverse lateralmente directamente)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Frobenius Theorem -->
+            <div class="mt-12 max-w-4xl mx-auto cyber-card rounded-2xl p-8 border-2 border-cyan-400/50">
+                <h3 class="text-2xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                    Teorema de Frobenius & Controlabilidad
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 rounded-lg bg-gray-800/50">
+                        <div class="text-3xl font-bold text-cyan-400 mb-2">k = m</div>
+                        <div class="text-sm text-gray-400">Todas las restricciones integrables</div>
+                        <div class="text-xs text-cyan-400 mt-2">Sistema Holonómico puro</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-800/50">
+                        <div class="text-3xl font-bold text-purple-400 mb-2">0 < k < m</div>
+                        <div class="text-sm text-gray-400">Mixto: k integrables</div>
+                        <div class="text-xs text-purple-400 mt-2">Dimensión reducida a n-k</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-800/50">
+                        <div class="text-3xl font-bold text-orange-400 mb-2">k = 0</div>
+                        <div class="text-sm text-gray-400">Todas no holonómicas</div>
+                        <div class="text-xs text-orange-400 mt-2">Controlable vía Corchetes de Lie</div>
+                    </div>
+                </div>
+                <div class="mt-6 text-center text-gray-400 text-sm">
+                    <span class="text-cyan-400">Corchete de Lie:</span> [sᵢ, sⱼ] = ∂sⱼ/∂q · sᵢ - ∂sᵢ/∂q · sⱼ
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Model -->
+    <section class="py-20 bg-black/50 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                MODELO DINÁMICO
+            </h2>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="cyber-card rounded-2xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-6 text-center">Formulación de Lagrange con Restricciones</h3>
+                    
+                    <div class="formula-box p-6 rounded-lg text-center text-lg mb-6 overflow-x-auto">
+                        <div class="text-cyan-400 mb-2">Ecuación de Movimiento:</div>
+                        <div class="text-xl md:text-2xl">
+                            M(q)q̈ + V(q,q̇) + F(q̇) + G(q) + τ<sub>d</sub> = E(q)u - A<sup>T</sup>(q)λ
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-purple-400 mb-4">Términos del Modelo:</h4>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li><span class="text-cyan-400">M(q)</span> - Matriz de masas e inercia (n×n)</li>
+                                <li><span class="text-cyan-400">V(q,q̇)</span> - Fuerzas de Coriolis y centrífugas</li>
+                                <li><span class="text-cyan-400">F(q̇)</span> - Fricción y amortiguamiento</li>
+                                <li><span class="text-cyan-400">G(q)</span> - Fuerzas gravitacionales</li>
+                                <li><span class="text-cyan-400">E(q)</span> - Matriz de transformación del actuador</li>
+                                <li><span class="text-cyan-400">A<sup>T</sup>λ</span> - Fuerzas de restricción (multiplicadores)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-purple-400 mb-4">Reducción del Modelo:</h4>
+                            <div class="space-y-3 text-sm text-gray-300">
+                                <p>Usando la cinemática: <span class="text-cyan-400">q̇ = S(q)v(t)</span></p>
+                                <p>Multiplicando por S<sup>T</sup> para eliminar λ:</p>
+                                <div class="formula-box p-3 rounded mt-2">
+                                    S<sup>T</sup>MSv̇ + S<sup>T</sup>(MṠv + V + F + G) = S<sup>T</sup>Eu
+                                </div>
+                                <p class="mt-2">Resultado: <span class="text-cyan-400">M̃v̇ + Ṽ = Êu</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Differential Drive Example -->
+                <div class="cyber-card rounded-2xl p-8 border-2 border-cyan-400/30">
+                    <h3 class="text-xl font-bold text-center mb-6">Caso Especial: Robot Diferencial</h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div class="p-4 bg-gray-800/30 rounded-lg">
+                            <div class="text-cyan-400 font-bold mb-2">Matriz de Masa</div>
+                            <div class="text-sm">diag(m, m, J)</div>
+                        </div>
+                        <div class="p-4 bg-gray-800/30 rounded-lg">
+                            <div class="text-purple-400 font-bold mb-2">Matriz E</div>
+                            <div class="text-xs">[cos φ, cos φ; sin φ, sin φ; L/2r, -L/2r]</div>
+                        </div>
+                        <div class="p-4 bg-gray-800/30 rounded-lg">
+                            <div class="text-orange-400 font-bold mb-2">Torques</div>
+                            <div class="text-sm">τᵣ, τₗ</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 formula-box p-4 rounded text-center">
+                        <span class="text-cyan-400">Modelo Inverso:</span> τᵣ = (v̇mr/2) + (ω̇Jr/L) &nbsp;|&nbsp; τₗ = (v̇mr/2) - (ω̇Jr/L)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-16 text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                APLICACIONES
+            </h2>
+            
+            <div class="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h4 class="font-bold text-cyan-400 mb-2">Médico</h4>
+                    <p class="text-xs text-gray-400">Cirugía, análisis de laboratorio, soporte operaciones</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🌾</div>
+                    <h4 class="font-bold text-purple-400 mb-2">Agricultura</h4>
+                    <p class="text-xs text-gray-400">Cosecha automatizada, siembra, corte de césped</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h4 class="font-bold text-orange-400 mb-2">Espacial</h4>
+                    <p class="text-xs text-gray-400">Exploración planetaria, satélites, rovers</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h4 class="font-bold text-green-400 mb-2">Doméstico</h4>
+                    <p class="text-xs text-gray-400">Limpieza, mascotas robóticas, asistencia</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">⚔️</div>
+                    <h4 class="font-bold text-red-400 mb-2">Militar</h4>
+                    <p class="text-xs text-gray-400">Reconocimiento, desminado, vigilancia</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🏭</div>
+                    <h4 class="font-bold text-yellow-400 mb-2">Industrial</h4>
+                    <p class="text-xs text-gray-400">Carga/descarga, logística, manufactura</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h4 class="font-bold text-pink-400 mb-2">Inspección</h4>
+                    <p class="text-xs text-gray-400">Tuberías, reactores nucleares, estructuras</p>
+                </div>
+                
+                <div class="cyber-card rounded-xl p-6 text-center group hover:scale-105 transition-transform">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h4 class="font-bold text-blue-400 mb-2">Investigación</h4>
+                    <p class="text-xs text-gray-400">Fútbol robótico, algoritmos, educación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-cyan-400/20 bg-black/80">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-cyan-400 orbitron text-2xl mb-4">ROBÓTICA MÓVIL</p>
+            <p class="text-gray-500 text-sm">Del pasado mitológico al futuro autónomo</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                <div class="w-2 h-2 bg-purple-400 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                <div class="w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle details for mobile systems
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+        }
+        
+        // Kinematic tabs
+        function showKinematic(type) {
+            // Hide all contents
+            document.querySelectorAll('.kinematic-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.kinematic-tab').forEach(el => {
+                el.classList.remove('tab-active');
+                el.classList.add('border', 'border-cyan-400/50', 'text-cyan-400');
+            });
+            
+            // Show selected content
+            document.getElementById('kinematic-' + type).classList.remove('hidden');
+            
+            // Activate selected tab
+            const activeTab = document.getElementById('tab-' + type);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('border', 'border-cyan-400/50', 'text-cyan-400');
+        }
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate cards on scroll
+        gsap.utils.toArray('.cyber-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power3.out"
+            });
+        });
+        
+        // Animate timeline nodes
+        gsap.utils.toArray('.timeline-node').forEach((node, i) => {
+            gsap.from(node, {
+                scrollTrigger: {
+                    trigger: node,
+                    start: "top 80%",
+                },
+                scale: 0,
+                opacity: 0,
+                duration: 0.5,
+                delay: i * 0.2,
+                ease: "back.out(1.7)"
+            });
+        });
+        
+        // Progress bars animation
+        gsap.utils.toArray('.progress-fill').forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            
+            gsap.to(bar, {
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 85%",
+                },
+                width: width,
+                duration: 1.5,
+                ease: "power2.out"
+            });
+        });
+        
+        // Typewriter effect reset on scroll
+        ScrollTrigger.create({
+            trigger: ".typewriter",
+            start: "top 80%",
+            onEnter: () => {
+                document.querySelector('.typewriter').style.animation = 'none';
+                setTimeout(() => {
+                    document.querySelector('.typewriter').style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+                }, 10);
+            }
+        });
+    </script>
+</body>
+</html>
